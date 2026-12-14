@@ -10,15 +10,31 @@ pytest HTML report with positive and negative tests for:
 
 Remove your credentials from the code before you push.
 
+## Project structure
+```
+.env.example
+.gitignore
+config.py
+conftest.py
+main.py
+pages/base_page.py
+pages/home_page.py
+pages/sign_in_page.py
+pytest.ini
+requirements.txt
+tests/test_task11.py
+```
+
 ## Setup & run
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-pytest            # writes reports/report.html
+cp .env.example .env        # if the project uses credentials - fill it in
+python main.py
+pytest                             # reports/report.html
 ```
 
-## Rules (from the task doc)
-- [ ] `.py` files with proper function names and comments
-- [ ] pytest HTML report generated (`reports/report.html`)
-- [ ] No real credentials committed (use `.env`)
-- [ ] Pushed to GitHub, repo URL pasted in the Zen portal
+## Notes
+- Put your own GUVI login in `.env` (`GUVI_EMAIL`, `GUVI_PASSWORD`). The valid-login test is skipped when they are missing.
+- guvi.in has reCAPTCHA on sign-in; if it challenges the automated browser, the valid-login test can fail - run with the browser visible.
+- **Remove your credentials** before pushing (`.env` is already git-ignored).
